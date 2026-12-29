@@ -3346,5 +3346,56 @@ function shareCanvas(canvas, reg) {
 })();
 
 </script>
+<style>
+  @keyframes ioiTyping {
+    0% { width: 0; }
+    35% { width: 28ch; }
+    85% { width: 28ch; }
+    100% { width: 0; }
+  }
+  @keyframes ioiCursor {
+    0%, 100% { border-color: #fbbf24; }
+    50% { border-color: transparent; }
+  }
+  .ioi-type-footer {
+    text-align: center;
+    padding: 12px 8px;
+    background-color: #04120b;
+    border-top: 1px solid rgba(251, 191, 36, 0.4);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 20px;
+  }
+  .ioi-type-link {
+    text-decoration: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .ioi-type-text {
+    color: #e5e7eb;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #fbbf24;
+    animation: ioiTyping 6s steps(28, end) infinite, ioiCursor 0.7s step-end infinite;
+  }
+  .ioi-type-brand {
+    color: #fbbf24;
+    font-weight: 700;
+    border-bottom: 1px dashed #fbbf24;
+  }
+</style>
+
+<div class="ioi-type-footer">
+  <a class="ioi-type-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+    <span class="ioi-type-text">Official Digital &amp; Media Partner:</span>
+    <span class="ioi-type-brand">Icons of Impact</span>
+  </a>
+</div>
 </body>
 </html>
+
