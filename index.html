@@ -202,6 +202,102 @@ html[dir=rtl] .kv{flex-direction:row-reverse}
     </section>
 
     <div id="registerView">
+      <style>
+  @keyframes ioiPulseGlow {
+    0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); transform: scale(1); }
+    50% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.75); transform: scale(1.03); }
+  }
+  @keyframes ioiDotBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+  .ioi-vid-card {
+    max-width: 440px;
+    margin: 18px auto;
+    background: linear-gradient(160deg, #04150d 0%, #0b3320 100%);
+    border: 1.5px solid #fbbf24;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .ioi-vid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px 10px 8px;
+  }
+  .ioi-live-badge {
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid #fbbf24;
+    color: #fbbf24;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ioi-live-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    animation: ioiDotBlink 1.2s infinite;
+  }
+  .ioi-vid-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ioi-vid-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .ioi-click-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .ioi-click-btn {
+    pointer-events: auto;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    color: #05160e;
+    border: 2px solid #ffffff;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    animation: ioiPulseGlow 2s infinite ease-in-out;
+  }
+</style>
+
+<div class="ioi-vid-card">
+  <div class="ioi-vid-header">
+    <span class="ioi-live-badge"><span class="ioi-live-dot"></span> VIDEO GUIDE</span>
+    <span class="ioi-vid-title">پاس بنانے کا آسان طریقہ</span>
+  </div>
+
+  <div class="ioi-vid-frame">
+    <video id="ioiGuideVideo" src="guide.mp4" autoplay muted loop playsinline controls style="width: 100%; max-height: 350px; display: block;"></video>
+    
+    <div class="ioi-click-bar" id="ioiUnmuteWrap">
+      <button type="button" class="ioi-click-btn" onclick="var v=document.getElementById('ioiGuideVideo'); v.muted=false; v.currentTime=0; v.play(); document.getElementById('ioiUnmuteWrap').style.display='none';">
+        🔊 Click Now • آواز سنیں
+      </button>
+    </div>
+  </div>
+</div>
+
       <form id="regForm" novalidate>
         <div id="entries"></div>
         <div class="entry-actions">
